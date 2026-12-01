@@ -4,9 +4,9 @@
 # Racine des fichiers QR (servie par le virtualhost Apache, Sprint 2)
 qr.root=D:/Mr_Naina/gestion-patient/data
 # URL publique de base du virtualhost Apache (Sprint 2)
-qr.baseUrl=http://localhost:77
+qr.baseUrl=http://localhost:8081
 # Page PHP de scan encodee dans le QR (Sprint 2 prime)
-qr.scanPage=http://localhost:77/patient.php
+qr.scanPage=http://localhost:8081/patient.php
 # Taille (cote, en pixels) de l'image QR
 qr.size=320
 #
