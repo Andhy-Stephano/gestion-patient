@@ -10,6 +10,9 @@ compile_errors.txt
 # Packages de deploiement
 *.war
 
+# Artefact du generateur QR (reconstruit par build.bat)
+/qr-generator/dist/
+
 # Configuration sensible (copier le fichier .example correspondant)
 *.properties
 !*.properties.example

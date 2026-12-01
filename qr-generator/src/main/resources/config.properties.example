@@ -7,6 +7,8 @@ qr.root=D:/Mr_Naina/gestion-patient/data
 qr.baseUrl=http://localhost:77
 # Page PHP de scan encodee dans le QR (Sprint 2 prime)
 qr.scanPage=http://localhost:77/patient.php
+# Taille (cote, en pixels) de l'image QR
+qr.size=320
 #
 # Connexion a la base (XAMPP utilise le port 3307 par defaut)
 db.url=jdbc:mariadb://127.0.0.1:3307/gestion_patient
