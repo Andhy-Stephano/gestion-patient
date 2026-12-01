@@ -1,0 +1,36 @@
+# Compilation
+bin/
+build/
+target/
+out/
+*.class
+sources.txt
+compile_errors.txt
+
+# Packages de deploiement
+*.war
+
+# Configuration sensible (copier le fichier .example correspondant)
+*.properties
+!*.properties.example
+
+# Documentation locale (non versionnee)
+README.md
+
+# Logs
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Donnees generees localement (QR codes)
+/data/patient/*
+!/data/patient/.gitkeep
