@@ -1,0 +1,8 @@
+# Copier ce fichier en db.properties puis adapter.
+# db.properties est ignore par Git (ne pas committer de mot de passe reel).
+#
+# XAMPP utilise par defaut le port 3307 pour MariaDB.
+# Verifiez le port dans C:\xampp\mysql\bin\my.ini (directive "port").
+db.url=jdbc:mariadb://127.0.0.1:3307/gestion_patient?useUnicode=true&characterEncoding=utf8
+db.user=root
+db.password=
