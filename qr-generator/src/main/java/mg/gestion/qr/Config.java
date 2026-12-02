@@ -52,7 +52,7 @@ public final class Config {
 
     private void defaults() {
         properties.setProperty("qr.root", "data");
-        properties.setProperty("qr.scanPage", "http://localhost:77/patient.php");
+        properties.setProperty("qr.scanPage", "http://localhost:8081/patient.php");
         properties.setProperty("qr.size", "320");
         properties.setProperty("db.url", "jdbc:mariadb://127.0.0.1:3307/gestion_patient");
         properties.setProperty("db.user", "root");

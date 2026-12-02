@@ -16,6 +16,7 @@ compile_errors.txt
 # Configuration sensible (copier le fichier .example correspondant)
 *.properties
 !*.properties.example
+/qr-web/config.php
 
 # Documentation locale (non versionnee)
 README.md
