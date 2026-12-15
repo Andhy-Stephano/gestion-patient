@@ -58,8 +58,13 @@ public final class QrConsumer {
                             .resolve("QRcode");
                     Files.createDirectories(directory);
                     Path file = directory.resolve(patient.id() + "-QRcode.jpeg");
-                    QrGenerator.write(patient.ficheTexte(), file, size);
-                    System.out.println("[Consumer] QR genere pour " + patient.nomComplet() + " -> " + file);
+                    String contentMode = config.get("qr.contentMode");
+                    String scanPage = config.get("qr.scanPage");
+                    String content = ("text".equalsIgnoreCase(contentMode) || scanPage == null || scanPage.trim().isEmpty())
+                            ? patient.ficheTexte()
+                            : scanPage + (scanPage.contains("?") ? "&" : "?") + "id=" + patient.id();
+                    QrGenerator.write(content, file, size);
+                    System.out.println("[Consumer] QR genere pour " + patient.nomComplet() + " -> " + file + " | " + content);
                 }
                 channel.basicAck(delivery.getEnvelope().getDeliveryTag(), false);
             } catch (Exception e) {
