@@ -1,12 +1,8 @@
-# Copier ce fichier en config.properties puis adapter.
+﻿# Copier ce fichier en config.properties puis adapter.
 # config.properties est ignore par Git.
 #
-# Racine des fichiers QR (servie par le virtualhost Apache, Sprint 2)
+# Racine des fichiers QR (images generees)
 qr.root=D:/Mr_Naina/gestion-patient/data
-# URL publique de base du virtualhost Apache (Sprint 2)
-qr.baseUrl=http://localhost:8081
-# Page PHP de scan encodee dans le QR (Sprint 2 prime)
-qr.scanPage=http://localhost:8081/patient.php
 # Taille (cote, en pixels) de l'image QR
 qr.size=320
 #
@@ -14,3 +10,10 @@ qr.size=320
 db.url=jdbc:mariadb://127.0.0.1:3307/gestion_patient
 db.user=root
 db.password=
+
+# RabbitMQ (Sprint 3) - consommateur de messages "nouveau patient"
+rabbit.host=localhost
+rabbit.port=5672
+rabbit.user=admin
+rabbit.password=changez_moi
+rabbit.queue=patient.nouveau

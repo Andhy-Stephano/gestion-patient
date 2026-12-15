@@ -52,11 +52,15 @@ public final class Config {
 
     private void defaults() {
         properties.setProperty("qr.root", "data");
-        properties.setProperty("qr.scanPage", "http://localhost:8081/patient.php");
         properties.setProperty("qr.size", "320");
         properties.setProperty("db.url", "jdbc:mariadb://127.0.0.1:3307/gestion_patient");
         properties.setProperty("db.user", "root");
         properties.setProperty("db.password", "");
+        properties.setProperty("rabbit.host", "localhost");
+        properties.setProperty("rabbit.port", "5672");
+        properties.setProperty("rabbit.user", "admin");
+        properties.setProperty("rabbit.password", "changez_moi");
+        properties.setProperty("rabbit.queue", "patient.nouveau");
     }
 
     private void loadFile(Path path) {

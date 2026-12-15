@@ -30,7 +30,7 @@ public final class PatientRepository {
     }
 
     public List<Patient> findAll() {
-        String sql = "SELECT id, nom, prenom FROM patient ORDER BY id";
+        String sql = "SELECT id, nom, prenom, sexe, date_naissance, telephone, adresse FROM patient ORDER BY id";
         List<Patient> patients = new ArrayList<>();
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -45,7 +45,7 @@ public final class PatientRepository {
     }
 
     public Patient findById(int id) {
-        String sql = "SELECT id, nom, prenom FROM patient WHERE id = ?";
+        String sql = "SELECT id, nom, prenom, sexe, date_naissance, telephone, adresse FROM patient WHERE id = ?";
         try (Connection connection = open();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
@@ -61,9 +61,18 @@ public final class PatientRepository {
     }
 
     private Patient map(ResultSet resultSet) throws SQLException {
+        String dateNaissance = null;
+        java.sql.Date date = resultSet.getDate("date_naissance");
+        if (date != null) {
+            dateNaissance = date.toLocalDate().toString();
+        }
         return new Patient(
                 resultSet.getInt("id"),
                 resultSet.getString("nom"),
-                resultSet.getString("prenom"));
+                resultSet.getString("prenom"),
+                resultSet.getString("sexe"),
+                dateNaissance,
+                resultSet.getString("telephone"),
+                resultSet.getString("adresse"));
     }
 }

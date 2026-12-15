@@ -11,7 +11,7 @@ import java.util.List;
  * Convention de sortie :
  *   &lt;racine&gt;/patient/&lt;id&gt;/QRcode/&lt;id&gt;-QRcode.jpeg
  *
- * Contenu encode : &lt;qr.scanPage&gt;?id=&lt;id&gt; (page PHP de scan).
+ * Contenu encode : fiche texte du patient (hors ligne, sans URL/serveur).
  *
  * Usage :
  *   java -cp "dist/qr-generator.jar;lib/*" mg.gestion.qr.Main        (tous les patients)
@@ -22,7 +22,6 @@ public final class Main {
     public static void main(String[] args) throws Exception {
         Config config = Config.load();
         Path root = Paths.get(config.get("qr.root")).toAbsolutePath().normalize();
-        String scanPage = config.get("qr.scanPage");
         int size = config.getInt("qr.size");
 
         PatientRepository repository = new PatientRepository(config);
@@ -47,9 +46,11 @@ public final class Main {
             Files.createDirectories(directory);
             Path file = directory.resolve(patient.id() + "-QRcode.jpeg");
 
-            String content = scanPage + (scanPage.contains("?") ? "&" : "?") + "id=" + patient.id();
+            String content = patient.ficheTexte();
             QrGenerator.write(content, file, size);
-            System.out.println("[OK] " + patient.nomComplet() + " -> " + file + " | " + content);
+            System.out.println("[OK] " + patient.nomComplet() + " -> " + file);
+            System.out.println(content);
+            System.out.println("----");
         }
     }
 }

@@ -49,6 +49,9 @@
         td.actions form { display: inline; }
         .vide { padding: 28px; text-align: center; color: #94a3b8; background: #fff; border-radius: 12px; }
         .puce-sexe { font-weight: 600; }
+        .bouton-qr { background: #dcfce7; color: #166534; }
+        .bouton-qr:hover { background: #bbf7d0; }
+        .note { margin-top: 14px; color: #64748b; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -82,6 +85,7 @@
             <th>Date de naissance</th>
             <th>Telephone</th>
             <th>Adresse</th>
+            <th>QR</th>
             <% if (medecin) { %><th>Actions</th><% } %>
         </tr>
         </thead>
@@ -94,6 +98,9 @@
             <td><%= patient.getDateNaissance() == null ? "" : formatDate.format(patient.getDateNaissance()) %></td>
             <td><%= Html.escape(patient.getTelephone()) %></td>
             <td><%= Html.escape(patient.getAdresse()) %></td>
+            <td class="actions">
+                <a class="bouton bouton-qr" href="<%= ctx %>/patients/qr?id=<%= patient.getId() %>">QR / Fiche</a>
+            </td>
             <% if (medecin) { %>
             <td class="actions">
                 <a class="bouton bouton-modifier" href="<%= ctx %>/patients/edit?id=<%= patient.getId() %>">Modifier</a>
@@ -108,6 +115,7 @@
         <% } %>
         </tbody>
     </table>
+    <p class="note">Ajout patient = formulaire ici (meme projet). Le QR se genere automatiquement via RabbitMQ (consumer <code>consume.bat</code>) ou en lot via <code>run.bat</code>.</p>
     <% } %>
 </main>
 </body>
