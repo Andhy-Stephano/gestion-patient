@@ -1,4 +1,4 @@
-# Copier ce fichier en db.properties puis adapter.
+﻿# Copier ce fichier en db.properties puis adapter.
 # db.properties est ignore par Git (ne pas committer de mot de passe reel).
 #
 # XAMPP utilise par defaut le port 3307 pour MariaDB.
@@ -6,3 +6,13 @@
 db.url=jdbc:mariadb://127.0.0.1:3307/gestion_patient?useUnicode=true&characterEncoding=utf8
 db.user=root
 db.password=
+
+# RabbitMQ (Sprint 3) - message broker (Docker)
+rabbit.host=localhost
+rabbit.port=5672
+rabbit.user=admin
+rabbit.password=changez_moi
+rabbit.queue=patient.nouveau
+
+# Dossier des QR codes (lu par l'app pour afficher l'image)
+qr.root=D:/Mr_Naina/gestion-patient/data
