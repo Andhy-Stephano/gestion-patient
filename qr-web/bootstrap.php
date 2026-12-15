@@ -1,18 +1,6 @@
-<?php
+﻿<?php
 declare(strict_types=1);
 
-// Session PHP (cookie HttpOnly, meme origine).
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_set_cookie_params([
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    session_start();
-}
-
-/**
- * Charge la configuration locale (qr-web/config.php).
- */
 function config(): array
 {
     static $config = null;
@@ -28,20 +16,12 @@ function config(): array
     return $config;
 }
 
-/**
- * Connexion PDO a la base gestion_patient (port 3307 par defaut).
- */
 function db(): PDO
 {
     static $pdo = null;
     if ($pdo === null) {
         $c = config()['db'];
-        $dsn = sprintf(
-            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
-            $c['host'],
-            (int) $c['port'],
-            $c['name']
-        );
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $c['host'], (int) $c['port'], $c['name']);
         $pdo = new PDO($dsn, $c['user'], $c['pass'], [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -50,31 +30,19 @@ function db(): PDO
     return $pdo;
 }
 
-/**
- * Echappe une valeur pour l'affichage HTML.
- */
 function e($value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * Empreinte SHA-256 (identique a PasswordUtil cote Java et au seed SQL).
- */
 function sha256(string $value): string
 {
     return hash('sha256', $value);
 }
 
-/**
- * Verifie un couple login / mot de passe contre la table utilisateur.
- * Retourne le compte (sans le mot de passe) ou null.
- */
 function authenticate(string $login, string $password): ?array
 {
-    $stmt = db()->prepare(
-        'SELECT id, login, mot_de_passe, role, patient_id FROM utilisateur WHERE login = ?'
-    );
+    $stmt = db()->prepare('SELECT id, login, mot_de_passe, role, patient_id FROM utilisateur WHERE login = ?');
     $stmt->execute([$login]);
     $row = $stmt->fetch();
     if ($row === false) {
@@ -92,9 +60,6 @@ function current_user(): ?array
     return $_SESSION['user'] ?? null;
 }
 
-/**
- * Force la connexion : redirige vers login.php en conservant la page demandee.
- */
 function require_login(): array
 {
     $user = current_user();
@@ -110,15 +75,7 @@ function logout(): void
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();
-        setcookie(
-            session_name(),
-            '',
-            time() - 42000,
-            $params['path'],
-            $params['domain'],
-            $params['secure'],
-            $params['httponly']
-        );
+        setcookie(session_name(), '', time() - 42000, $params['path'], $params['domain'], $params['secure'], $params['httponly']);
     }
     session_destroy();
 }
@@ -129,9 +86,6 @@ function redirect(string $url): void
     exit;
 }
 
-/**
- * N'accepte qu'une destination locale (evite les redirections ouvertes).
- */
 function safe_next(?string $next): string
 {
     if ($next === null || $next === '') {
@@ -143,14 +97,10 @@ function safe_next(?string $next): string
     return $next;
 }
 
-/**
- * Appelle l'API JSON Java (Tomcat) protegee par l'entete X-API-KEY.
- */
-function patient_api(int $id): array
+function api_get(string $path): array
 {
     $api = config()['api'];
-    $url = rtrim($api['base'], '/') . '/api/patient/' . $id;
-
+    $url = rtrim($api['base'], '/') . '/' . ltrim($path, '/');
     $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
@@ -164,23 +114,33 @@ function patient_api(int $id): array
     curl_close($ch);
 
     if ($body === false) {
-        return [
-            'ok' => false,
-            'status' => 0,
-            'error' => 'Impossible de joindre l\'API Java (Tomcat est-il demarre ?)'
-                . ($curlError !== '' ? ' : ' . $curlError : ''),
-            'patient' => null,
-        ];
+        return ['ok' => false, 'status' => 0, 'error' => "Impossible de joindre l'API Java (Tomcat demarre ?)" . ($curlError !== '' ? ' : ' . $curlError : ''), 'data' => null];
     }
-
     $data = json_decode($body, true);
-    if ($status === 200 && is_array($data)) {
-        return ['ok' => true, 'status' => 200, 'error' => null, 'patient' => $data];
+    if ($status >= 200 && $status < 300 && is_array($data)) {
+        return ['ok' => true, 'status' => $status, 'error' => null, 'data' => $data];
     }
+    $message = is_array($data) && isset($data['error']) ? (string) $data['error'] : ('Erreur API (HTTP ' . $status . ')');
+    return ['ok' => false, 'status' => $status, 'error' => $message, 'data' => $data];
+}
 
-    $message = is_array($data) && isset($data['error'])
-        ? (string) $data['error']
-        : ('Erreur API (HTTP ' . $status . ')');
+function patient_api(int $id): array
+{
+    $r = api_get('/api/patient/' . $id);
+    $r['patient'] = $r['data'];
+    return $r;
+}
 
-    return ['ok' => false, 'status' => $status, 'error' => $message, 'patient' => null];
+function patient_consultations_api(int $id, ?int $annee = null): array
+{
+    $path = '/api/patient/consultations?id=' . $id;
+    if ($annee !== null) {
+        $path .= '&annee=' . $annee;
+    }
+    return api_get($path);
+}
+
+function consultation_detail_api(int $id): array
+{
+    return api_get('/api/consultation?id=' . $id);
 }

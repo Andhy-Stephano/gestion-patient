@@ -23,6 +23,8 @@ public final class Main {
         Config config = Config.load();
         Path root = Paths.get(config.get("qr.root")).toAbsolutePath().normalize();
         int size = config.getInt("qr.size");
+        String contentMode = config.get("qr.contentMode");
+        String scanPage = config.get("qr.scanPage");
 
         PatientRepository repository = new PatientRepository(config);
         List<Patient> patients;
@@ -46,11 +48,14 @@ public final class Main {
             Files.createDirectories(directory);
             Path file = directory.resolve(patient.id() + "-QRcode.jpeg");
 
-            String content = patient.ficheTexte();
+            String content;
+            if ("text".equalsIgnoreCase(contentMode) || scanPage == null || scanPage.trim().isEmpty()) {
+                content = patient.ficheTexte();
+            } else {
+                content = scanPage + (scanPage.contains("?") ? "&" : "?") + "id=" + patient.id();
+            }
             QrGenerator.write(content, file, size);
-            System.out.println("[OK] " + patient.nomComplet() + " -> " + file);
-            System.out.println(content);
-            System.out.println("----");
+            System.out.println("[OK] " + patient.nomComplet() + " -> " + file + " | " + content);
         }
     }
 }

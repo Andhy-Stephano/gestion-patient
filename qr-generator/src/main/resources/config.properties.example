@@ -1,10 +1,15 @@
-﻿# Copier ce fichier en config.properties puis adapter.
+# Copier ce fichier en config.properties puis adapter.
 # config.properties est ignore par Git.
 #
 # Racine des fichiers QR (images generees)
 qr.root=D:/Mr_Naina/gestion-patient/data
 # Taille (cote, en pixels) de l'image QR
 qr.size=320
+# Contenu du QR: url (ouvre la page PHP) ou text (fiche hors ligne)
+qr.contentMode=url
+# Page PHP de scan encodee dans le QR (Sprint 4)
+# Mettre l'IP du PC pour scan telephone: http://<IP_PC>:8081/patient.php
+qr.scanPage=http://localhost:8081/patient.php
 #
 # Connexion a la base (XAMPP utilise le port 3307 par defaut)
 db.url=jdbc:mariadb://127.0.0.1:3307/gestion_patient

@@ -100,6 +100,7 @@
             <td><%= Html.escape(patient.getAdresse()) %></td>
             <td class="actions">
                 <a class="bouton bouton-qr" href="<%= ctx %>/patients/qr?id=<%= patient.getId() %>">QR / Fiche</a>
+                <a class="bouton bouton-modifier" href="<%= ctx %>/consultations?id=<%= patient.getId() %>">Consultations</a>
             </td>
             <% if (medecin) { %>
             <td class="actions">
